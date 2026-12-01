@@ -4,7 +4,7 @@ This file lists the third-party components compiled into the `solace-broker-mcp`
 binary, with their versions and licenses. It is the human-readable OSS compliance
 inventory that accompanies the release.
 
-**Generated** 2026-11-27 with
+**Generated** 2026-12-01 with
 [`go-licenses`](https://github.com/google/go-licenses) against `./cmd/server`:
 
 ```bash
@@ -63,7 +63,7 @@ under MPL-2.0.
 | `github.com/gowebpki/jcs` | v1.0.2 | Apache-2.0 | [license](https://github.com/gowebpki/jcs/blob/v1.0.2/LICENSE) |
 | `github.com/grpc-ecosystem/grpc-gateway/v2` | v2.31.0 | BSD-3-Clause | [license](https://github.com/grpc-ecosystem/grpc-gateway/blob/v2.31.0/LICENSE) |
 | `github.com/maypok86/otter/v2` | v2.4.0 | Apache-2.0 | [license](https://github.com/maypok86/otter/blob/v2.4.0/LICENSE) |
-| `github.com/modelcontextprotocol/go-sdk` | v1.8.0 | Apache-2.0 | [license](https://github.com/modelcontextprotocol/go-sdk/blob/v1.8.0/LICENSE) |
+| `github.com/modelcontextprotocol/go-sdk` | v1.9.0 | Apache-2.0 | [license](https://github.com/modelcontextprotocol/go-sdk/blob/v1.9.0/LICENSE) |
 | `github.com/munnerz/goautoneg` | a7dc8b61c822 | BSD-3-Clause | [license](https://github.com/munnerz/goautoneg/blob/a7dc8b61c822/LICENSE) |
 | `github.com/pandatix/go-abnf` | v0.5.5 | MIT | [license](https://github.com/pandatix/go-abnf/blob/v0.5.5/LICENSE) |
 | `github.com/prometheus/client_golang` | v1.25.0 | Apache-2.0 | [license](https://github.com/prometheus/client_golang/blob/v1.25.0/LICENSE) |
