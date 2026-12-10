@@ -12,7 +12,7 @@ itself**, and which are **not compiled into the shipped binary**.
 > Legal checklist, which asks for a "list of all used 3rd party products used at
 > build and test time" alongside the release list.
 
-**Generated** 2026-12-09; the GitHub Actions section was refreshed 2026-08-07
+**Generated** 2026-12-10; the GitHub Actions section was refreshed 2026-08-07
 when Guardian enrollment re-pinned every action to a commit SHA, again
 2026-08-14 when the Dependabot `github-actions` group update moved the
 `solace-public-workflows` actions to a newer commit on the same branch, again
@@ -200,16 +200,16 @@ All six come from one repository and now share a single pin.
 
 | Action | Ref | Owner |
 |---|---|---|
-| `SolaceDev/solace-public-workflows/.github/actions/fossa-guard` | `a8b9199` | Solace |
-| `SolaceDev/solace-public-workflows/.github/actions/sca/sca-scan` | `a8b9199` | Solace |
-| `SolaceDev/solace-public-workflows/.github/workflows/update-manifest.yaml` | `a8b9199` | Solace |
-| `SolaceDev/solace-public-workflows/guardian-db-sync` | `a8b9199` | Solace |
-| `SolaceDev/solace-public-workflows/guardian-vulnerability-gate` | `a8b9199` | Solace |
-| `SolaceDev/solace-public-workflows/prisma-cloud-scan` | `a8b9199` | Solace |
+| `SolaceDev/solace-public-workflows/.github/actions/fossa-guard` | `9a7d13f` | Solace |
+| `SolaceDev/solace-public-workflows/.github/actions/sca/sca-scan` | `9a7d13f` | Solace |
+| `SolaceDev/solace-public-workflows/.github/workflows/update-manifest.yaml` | `9a7d13f` | Solace |
+| `SolaceDev/solace-public-workflows/guardian-db-sync` | `9a7d13f` | Solace |
+| `SolaceDev/solace-public-workflows/guardian-vulnerability-gate` | `9a7d13f` | Solace |
+| `SolaceDev/solace-public-workflows/prisma-cloud-scan` | `9a7d13f` | Solace |
 
-`a8b9199` is a branch commit, not a tag, so there is no release to record beside
-it. The repository itself is Apache-2.0. Re-pinned 2026-12-08 by the Dependabot
-`internal-reusable-workflows` group update (#606); the prior pin was `86109e4`.
+`9a7d13f` is a branch commit, not a tag, so there is no release to record beside
+it. The repository itself is Apache-2.0. Re-pinned 2026-12-10 by the Dependabot
+`internal-reusable-workflows` group update (#608); the prior pin was `a8b9199`.
 
 The 2026-10-23 update (#540) collapsed `update-manifest.yaml` into the shared
 pin, so the separate-pin note that once stood here no longer applies.
