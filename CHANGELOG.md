@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Updated the embedded SEMPv2 OpenAPI specs to the 10.26.12 rolling release (`10.26.12.15409`), so tool schemas track current broker attributes. The three spec files are renamed to `semp-v2-swagger-{action,config,monitor}.10.26.12.json` and continue to be sourced from the private-extended variant.
+
 ### Security
 
 - Built with Go 1.26.11 (was 1.26.10), fixing CVE-2026-97054 (medium; `net/http` MaxBytesReader header race, GO-2026-6859). Tracked under SOL-158633.
