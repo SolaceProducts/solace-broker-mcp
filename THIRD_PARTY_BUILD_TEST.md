@@ -12,7 +12,7 @@ itself**, and which are **not compiled into the shipped binary**.
 > Legal checklist, which asks for a "list of all used 3rd party products used at
 > build and test time" alongside the release list.
 
-**Generated** 2026-12-11; the GitHub Actions section was refreshed 2026-08-07
+**Generated** 2026-12-14; the GitHub Actions section was refreshed 2026-08-07
 when Guardian enrollment re-pinned every action to a commit SHA, again
 2026-08-14 when the Dependabot `github-actions` group update moved the
 `solace-public-workflows` actions to a newer commit on the same branch, again
@@ -185,7 +185,7 @@ note spells out.
 | `github/codeql-action/init` | `915412f` | v4.39.5 | MIT | [license](https://github.com/github/codeql-action/blob/v4.39.5/LICENSE) |
 | `golangci/golangci-lint-action` | `ba0d7d2` | v9.3.0 | MIT | [license](https://github.com/golangci/golangci-lint-action/blob/v9.3.0/LICENSE) |
 | `helm/kind-action` | `ea822c7` | v1.15.2 | Apache-2.0 | [license](https://github.com/helm/kind-action/blob/v1.15.2/LICENSE) |
-| `softprops/action-gh-release` | `8a0cd65` | v3.0.4 | MIT | [license](https://github.com/softprops/action-gh-release/blob/v3.0.4/LICENSE) |
+| `softprops/action-gh-release` | `88b7839` | v3.0.5 | MIT | [license](https://github.com/softprops/action-gh-release/blob/v3.0.5/LICENSE) |
 
 `actions/github-script` names its license file `LICENSE.md` rather than
 `LICENSE`. Worth the sentence only because the obvious URL 404s, and a reader who
