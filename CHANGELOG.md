@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Updated the embedded SEMPv2 OpenAPI specs to the 10.26.12 rolling release (`10.26.12.15409`), so tool schemas track current broker attributes. The three spec files are renamed to `semp-v2-swagger-{action,config,monitor}.10.26.12.json` and continue to be sourced from the private-extended variant.
+
 ### Security
 
 - `github.com/getkin/kin-openapi` is now v0.154.0 (was v0.153.0), fixing CVE-2026-142245 (critical; `openapi3filter` authentication bypass through percent-encoded request paths). Tracked under SOL-160461.
