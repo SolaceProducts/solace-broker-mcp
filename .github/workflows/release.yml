@@ -87,7 +87,7 @@ jobs:
       # Pinned to v1.10.0 deliberately, not @latest. It was chosen while this
       # repo was on `go 1.25`: v1.10.0's own go.mod requires `go 1.25`, and
       # v1.11.0 requires 1.26.0, which would then have forced a toolchain
-      # download on every release run. The repo now requires 1.26.10, so that
+      # download on every release run. The repo now requires 1.27.5, so that
       # reason no longer separates them; moving the pin is its own change.
       #
       # Absence must not gate, a proven divergence must — these are two

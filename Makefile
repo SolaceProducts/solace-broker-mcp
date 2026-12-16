@@ -172,7 +172,7 @@ vet: ## go vet
 	go vet ./...
 
 .PHONY: lint
-lint: ## golangci-lint (CI pins v2.11.4)
+lint: ## golangci-lint (CI pins v2.16.0)
 	golangci-lint run
 
 .PHONY: lib-test

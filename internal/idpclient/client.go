@@ -77,7 +77,7 @@ func newBaseTransport() (*http.Transport, error) {
 	if certFile == "" {
 		return t, nil
 	}
-	certPEM, err := os.ReadFile(filepath.Clean(certFile))
+	certPEM, err := os.ReadFile(filepath.Clean(certFile)) //nolint:gosec // G703: the operator sets SSL_CERT_FILE; it is not untrusted external input
 	if err != nil {
 		return nil, fmt.Errorf("SSL_CERT_FILE %q: %w", certFile, err)
 	}
