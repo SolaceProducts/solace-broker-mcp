@@ -12,7 +12,7 @@ itself**, and which are **not compiled into the shipped binary**.
 > Legal checklist, which asks for a "list of all used 3rd party products used at
 > build and test time" alongside the release list.
 
-**Generated** 2026-12-16; the GitHub Actions section was refreshed 2026-08-07
+**Generated** 2026-12-17; the GitHub Actions section was refreshed 2026-08-07
 when Guardian enrollment re-pinned every action to a commit SHA, again
 2026-08-14 when the Dependabot `github-actions` group update moved the
 `solace-public-workflows` actions to a newer commit on the same branch, again
@@ -174,7 +174,7 @@ note spells out.
 | `actions/download-artifact` | `9000827` | v8.0.2 | MIT | [license](https://github.com/actions/download-artifact/blob/v8.0.2/LICENSE) |
 | `actions/github-script` | `3a2844b` | v9.0.0 | MIT | [license](https://github.com/actions/github-script/blob/v9.0.0/LICENSE.md) |
 | `actions/setup-go` | `d8cbb80` | v7.1.0 | MIT | [license](https://github.com/actions/setup-go/blob/v7.1.0/LICENSE) |
-| `actions/setup-node` | `949feb2` | v7.1.0 | MIT | [license](https://github.com/actions/setup-node/blob/v7.1.0/LICENSE) |
+| `actions/setup-node` | `8fccf15` | v7.2.0 | MIT | [license](https://github.com/actions/setup-node/blob/v7.2.0/LICENSE) |
 | `actions/upload-artifact` | `cf430e0` | v7.0.2 | MIT | [license](https://github.com/actions/upload-artifact/blob/v7.0.2/LICENSE) |
 | `docker/build-push-action` | `c3c9e26` | v7.4.0 | Apache-2.0 | [license](https://github.com/docker/build-push-action/blob/v7.4.0/LICENSE) |
 | `docker/login-action` | `8aa5831` | v4.8.0 | Apache-2.0 | [license](https://github.com/docker/login-action/blob/v4.8.0/LICENSE) |
