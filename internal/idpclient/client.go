@@ -54,10 +54,11 @@ func WithTimeout(d time.Duration) Option {
 
 // newBaseTransport returns a fresh *http.Transport carrying the shared TLS
 // root configuration: the system trust store plus, when SSL_CERT_FILE is
-// set, the PEM bundle that file points at. On macOS and Windows, Go's
-// default TLS verification delegates to the OS-native trust store and
-// ignores SSL_CERT_FILE; an explicit RootCAs pool bypasses that
-// delegation so the env var works consistently on every platform.
+// set, the PEM bundle that file points at. On macOS and Windows, the
+// server's default TLS verification delegates to the OS-native trust store
+// and ignores SSL_CERT_FILE (cmd/server/main.go opts out of the Go 1.27
+// default that honours it); the explicit RootCAs pool adds the bundle to the
+// system roots there.
 //
 // http.DefaultTransport is declared as RoundTripper, not *http.Transport,
 // and is a public package var that tests, observability middleware, and
@@ -77,7 +78,7 @@ func newBaseTransport() (*http.Transport, error) {
 	if certFile == "" {
 		return t, nil
 	}
-	certPEM, err := os.ReadFile(filepath.Clean(certFile))
+	certPEM, err := os.ReadFile(filepath.Clean(certFile)) //nolint:gosec // G703: the operator sets SSL_CERT_FILE; it is not untrusted external input
 	if err != nil {
 		return nil, fmt.Errorf("SSL_CERT_FILE %q: %w", certFile, err)
 	}
