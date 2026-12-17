@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `github.com/getkin/kin-openapi` is now v0.154.0 (was v0.153.0), fixing CVE-2026-142245 (critical; `openapi3filter` authentication bypass through percent-encoded request paths). Tracked under SOL-160461.
 - Built with Go 1.26.11 (was 1.26.10), fixing CVE-2026-97054 (medium; `net/http` MaxBytesReader header race, GO-2026-6859). Tracked under SOL-158633.
+- `golang.org/x/net` is now v0.64.0 (was v0.62.0), fixing CVE-2026-97044 (high; `idna` unbounded DNS label length, GO-2026-7051) and CVE-2026-97047 (high; trailer deduplication cost, GO-2026-7052). `golang.org/x/sys` (v0.50.0) and `golang.org/x/text` (v0.44.0) move with it, as x/net v0.64.0 requires. Tracked under SOL-161823.
 
 ## [1.2.1] - 2026-11-26
 
