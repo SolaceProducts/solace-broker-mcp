@@ -23,9 +23,10 @@ import (
 // TestMain seeds the process-global system certificate pool with a clean
 // environment before any test in this package runs.
 //
-// On Linux (but not macOS), crypto/x509 reads SSL_CERT_FILE when it lazily
-// loads the system roots, and caches the result process-wide via sync.Once
-// (crypto/x509/root.go). The first trigger wins: whichever test first calls
+// In this test binary, crypto/x509 reads SSL_CERT_FILE (on every platform
+// since Go 1.27) when it lazily loads the system roots, and caches the
+// result process-wide via sync.Once (crypto/x509/root.go).
+// The first trigger wins: whichever test first calls
 // x509.SystemCertPool() — which idpclient.NewHTTPClient does on the
 // SSL_CERT_FILE path — or performs a TLS handshake with nil RootCAs, seeds
 // that cache with the SSL_CERT_FILE value in effect at that moment, for the
@@ -37,10 +38,9 @@ import (
 // reset the sync.Once, so the leaked CA persists for the lifetime of the
 // test binary. Today no other test in this package asserts an untrusted
 // server is rejected, so nothing breaks — but the next such test added to
-// the integration tier would inherit an order-dependent Linux CI flake.
+// the integration tier would inherit an order-dependent flake.
 // Firing the sync.Once here with the env cleared makes those assertions
-// deterministic regardless of test order. macOS ignores SSL_CERT_FILE for
-// system roots, which is why the leak only surfaces in Linux CI.
+// deterministic regardless of test order.
 //
 // This mirrors the TestMain in internal/auth/middleware_test.go; the two
 // guards stay in sync because they protect the same hazard from the same

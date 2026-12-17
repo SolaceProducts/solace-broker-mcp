@@ -12,6 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Keep SSL_CERT_FILE and SSL_CERT_DIR from replacing the system roots on macOS
+// and Windows, the default since Go 1.27: an operator who points SSL_CERT_FILE
+// at a private CA would lose trust in public CAs.
+//
+//go:debug x509sslcertoverrideplatform=0
+
 package main
 
 import (
