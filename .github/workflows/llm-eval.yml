@@ -115,7 +115,7 @@ jobs:
           cache: false
 
       - name: Setup Node (for Claude CLI install)
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           # Tracks the pinned CLI's own floor, which rose from >=18.0.0 to
           # >=22.0.0 between 2.1.181 and 2.1.223. Node 20 satisfied the old
