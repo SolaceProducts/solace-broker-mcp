@@ -93,9 +93,8 @@ const exemplarSampleDuration = 7 * time.Millisecond
 // Matched by label name, never by position: the exporter builds the exemplar
 // label set from a Go map, so trace_id and span_id come out in either order
 // (observed both ways in one scrape). `*` not `+` on the hex, deliberately: an
-// OTEL_METRICS_EXEMPLAR_FILTER=always_on scrape with no span on the context
-// emits `trace_id=""`, and an exemplar that links nowhere has to be visible to
-// these assertions rather than read as no exemplar at all.
+// exemplar with `trace_id=""` links nowhere, and it has to be visible to these
+// assertions rather than read as no exemplar at all.
 var exemplarTraceIDRe = regexp.MustCompile(`# \{[^}]*\btrace_id="([0-9a-f]*)"`)
 
 // scrapeOpenMetrics does one scrape that negotiates OpenMetrics, which is the
@@ -149,9 +148,8 @@ func withoutExemplars(lines []string) []string {
 }
 
 // exemplarTraceIDs returns the trace_id of every exemplar on f's sample lines.
-// A present-but-empty trace_id counts, and comes back as "": that is what an
-// OTEL_METRICS_EXEMPLAR_FILTER=always_on scrape emits with no span on the
-// context, and reporting it as "no exemplar" would hide it.
+// A present-but-empty trace_id counts, and comes back as "": reporting an
+// exemplar that links nowhere as "no exemplar" would hide it.
 func (f exemplarFamily) exemplarTraceIDs(body string) []string {
 	var out []string
 	for _, line := range f.lines(body) {
@@ -399,7 +397,7 @@ func TestExemplars_AbsentFromPlainTextScrape(t *testing.T) {
 }
 
 // TestExemplars_ExemplarFilterEnvVarOverridesTheDefault pins the one control
-// that turns this story's guarantee off, and the one that makes it lie.
+// that turns this story's guarantee off, and the one that once made it lie.
 //
 // metrics.New passes no WithExemplarFilter (provider.go), so the SDK reads
 // OTEL_METRICS_EXEMPLAR_FILTER itself and defaults to trace_based
@@ -413,10 +411,11 @@ func TestExemplars_AbsentFromPlainTextScrape(t *testing.T) {
 //   - always_off: a sampled span produces NO exemplar. This is the second
 //     cause of "my exemplars are missing", alongside a low sampler argument,
 //     and neither is visible from the scrape.
-//   - always_on: an exemplar is attached with NO span on the context, carrying
-//     an empty trace_id — a Grafana link to nothing. This is why
-//     docs/observability.md scopes its "tracing off means no exemplars"
-//     statement to the default filter instead of stating it absolutely.
+//   - always_on: NO exemplar appears in the scrape when there is no span on
+//     the context. Before Prometheus exporter v0.70.0 this emitted one with an
+//     empty trace_id — a Grafana link to nothing. The exporter no longer writes
+//     empty trace_id/span_id labels (open-telemetry/opentelemetry-go#9295), so
+//     this case fails if a bump brings the dead link back.
 //
 // Not parallel, and none of its subtests are: t.Setenv forbids it, and the
 // filter is read once when the meter provider is constructed, so the variable
@@ -425,14 +424,12 @@ func TestExemplars_AbsentFromPlainTextScrape(t *testing.T) {
 // t.Parallel tests elsewhere in this package.
 func TestExemplars_ExemplarFilterEnvVarOverridesTheDefault(t *testing.T) {
 	for _, tc := range []struct {
-		name         string
-		filter       string
-		sampledSpan  bool
-		wantExemplar bool
-		wantTraceID  string
+		name        string
+		filter      string
+		sampledSpan bool
 	}{
-		{name: "always_off_suppresses_a_sampled_span", filter: "always_off", sampledSpan: true, wantExemplar: false},
-		{name: "always_on_attaches_one_with_no_span", filter: "always_on", sampledSpan: false, wantExemplar: true, wantTraceID: ""},
+		{name: "always_off_suppresses_a_sampled_span", filter: "always_off", sampledSpan: true},
+		{name: "always_on_attaches_none_with_no_span", filter: "always_on", sampledSpan: false},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Setenv("OTEL_METRICS_EXEMPLAR_FILTER", tc.filter)
@@ -463,23 +460,12 @@ func TestExemplars_ExemplarFilterEnvVarOverridesTheDefault(t *testing.T) {
 						family.name, body)
 				}
 
-				got := family.exemplarTraceIDs(body)
-				if !tc.wantExemplar {
-					if len(got) != 0 {
-						t.Errorf("%s: OTEL_METRICS_EXEMPLAR_FILTER=%s still produced exemplar "+
-							"trace_ids %q, want none", family.name, tc.filter, got)
-					}
-					continue
-				}
-				if len(got) == 0 {
-					t.Errorf("%s: OTEL_METRICS_EXEMPLAR_FILTER=%s produced no exemplar, want one\n%s",
-						family.name, tc.filter, strings.Join(lines, "\n"))
-					continue
-				}
-				for _, id := range got {
-					if id != tc.wantTraceID {
-						t.Errorf("%s: exemplar trace_id = %q, want %q",
-							family.name, id, tc.wantTraceID)
+				// Any exemplar at all, not only one with a trace_id: a label-less
+				// exemplar would slip past exemplarTraceIDs.
+				for _, line := range lines {
+					if strings.Contains(line, " # ") {
+						t.Errorf("%s: OTEL_METRICS_EXEMPLAR_FILTER=%s still produced an exemplar, want none:\n%s",
+							family.name, tc.filter, line)
 					}
 				}
 			}

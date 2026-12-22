@@ -62,6 +62,14 @@ updates:
           - "github.com/modelcontextprotocol/go-sdk"
       go-major:
         update-types: ["major"]
+    # otelhttp held at 0.72.x: 0.73.0 starts exporting url.query on server
+    # spans, redacting only five cloud-signature keys, with no option to turn
+    # it off. docs/observability.md promises query strings are not exported
+    # and TestHTTPMiddleware_EntrySpanExportsNoSensitiveRequestData enforces
+    # it. Remove once the tracing middleware hides the query from otelhttp.
+    ignore:
+      - dependency-name: "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp"
+        versions: [">= 0.73.0"]
     # Grouping caps this directory at 2 open PRs per run (minor/patch, major),
     # so the default cap of 5 was never actually at risk. Set explicitly anyway
     # so the choice reads as deliberate rather than an unnoticed default.
