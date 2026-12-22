@@ -12,7 +12,7 @@ itself**, and which are **not compiled into the shipped binary**.
 > Legal checklist, which asks for a "list of all used 3rd party products used at
 > build and test time" alongside the release list.
 
-**Generated** 2026-12-18; the GitHub Actions section was refreshed 2026-08-07
+**Generated** 2026-12-22; the GitHub Actions section was refreshed 2026-08-07
 when Guardian enrollment re-pinned every action to a commit SHA, again
 2026-08-14 when the Dependabot `github-actions` group update moved the
 `solace-public-workflows` actions to a newer commit on the same branch, again
@@ -79,7 +79,7 @@ A standalone module. It builds the Model Context Protocol (MCP) client that driv
 | Component | Version | License | License text |
 |---|---|---|---|
 | `github.com/google/jsonschema-go` | v0.4.3 | MIT | [license](https://github.com/google/jsonschema-go/blob/v0.4.3/LICENSE) |
-| `github.com/modelcontextprotocol/go-sdk` | v1.9.0 | Apache-2.0 | [license](https://github.com/modelcontextprotocol/go-sdk/blob/v1.9.0/LICENSE) |
+| `github.com/modelcontextprotocol/go-sdk` | v1.9.1 | Apache-2.0 | [license](https://github.com/modelcontextprotocol/go-sdk/blob/v1.9.1/LICENSE) |
 | `github.com/segmentio/asm` | v1.1.3 | MIT | [license](https://github.com/segmentio/asm/blob/v1.1.3/LICENSE) |
 | `github.com/segmentio/encoding` | v0.5.4 | MIT | [license](https://github.com/segmentio/encoding/blob/v0.5.4/LICENSE) |
 | `github.com/yosida95/uritemplate/v3` | v3.0.2 | BSD-3-Clause | [license](https://github.com/yosida95/uritemplate/blob/v3.0.2/LICENSE) |
@@ -200,16 +200,16 @@ All six come from one repository and now share a single pin.
 
 | Action | Ref | Owner |
 |---|---|---|
-| `SolaceDev/solace-public-workflows/.github/actions/fossa-guard` | `141fff9` | Solace |
-| `SolaceDev/solace-public-workflows/.github/actions/sca/sca-scan` | `141fff9` | Solace |
-| `SolaceDev/solace-public-workflows/.github/workflows/update-manifest.yaml` | `141fff9` | Solace |
-| `SolaceDev/solace-public-workflows/guardian-db-sync` | `141fff9` | Solace |
-| `SolaceDev/solace-public-workflows/guardian-vulnerability-gate` | `141fff9` | Solace |
-| `SolaceDev/solace-public-workflows/prisma-cloud-scan` | `141fff9` | Solace |
+| `SolaceDev/solace-public-workflows/.github/actions/fossa-guard` | `3c1e50a` | Solace |
+| `SolaceDev/solace-public-workflows/.github/actions/sca/sca-scan` | `3c1e50a` | Solace |
+| `SolaceDev/solace-public-workflows/.github/workflows/update-manifest.yaml` | `3c1e50a` | Solace |
+| `SolaceDev/solace-public-workflows/guardian-db-sync` | `3c1e50a` | Solace |
+| `SolaceDev/solace-public-workflows/guardian-vulnerability-gate` | `3c1e50a` | Solace |
+| `SolaceDev/solace-public-workflows/prisma-cloud-scan` | `3c1e50a` | Solace |
 
-`141fff9` is a branch commit, not a tag, so there is no release to record beside
-it. The repository itself is Apache-2.0. Re-pinned 2026-12-18 by the Dependabot
-`internal-reusable-workflows` group update (#619); the prior pin was `10dabe7`.
+`3c1e50a` is a branch commit, not a tag, so there is no release to record beside
+it. The repository itself is Apache-2.0. Re-pinned 2026-12-22 by the Dependabot
+`internal-reusable-workflows` group update (#624); the prior pin was `141fff9`.
 
 The 2026-10-23 update (#540) collapsed `update-manifest.yaml` into the shared
 pin, so the separate-pin note that once stood here no longer applies.
