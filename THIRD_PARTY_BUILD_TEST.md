@@ -200,16 +200,16 @@ All six come from one repository and now share a single pin.
 
 | Action | Ref | Owner |
 |---|---|---|
-| `SolaceDev/solace-public-workflows/.github/actions/fossa-guard` | `141fff9` | Solace |
-| `SolaceDev/solace-public-workflows/.github/actions/sca/sca-scan` | `141fff9` | Solace |
-| `SolaceDev/solace-public-workflows/.github/workflows/update-manifest.yaml` | `141fff9` | Solace |
-| `SolaceDev/solace-public-workflows/guardian-db-sync` | `141fff9` | Solace |
-| `SolaceDev/solace-public-workflows/guardian-vulnerability-gate` | `141fff9` | Solace |
-| `SolaceDev/solace-public-workflows/prisma-cloud-scan` | `141fff9` | Solace |
+| `SolaceDev/solace-public-workflows/.github/actions/fossa-guard` | `3c1e50a` | Solace |
+| `SolaceDev/solace-public-workflows/.github/actions/sca/sca-scan` | `3c1e50a` | Solace |
+| `SolaceDev/solace-public-workflows/.github/workflows/update-manifest.yaml` | `3c1e50a` | Solace |
+| `SolaceDev/solace-public-workflows/guardian-db-sync` | `3c1e50a` | Solace |
+| `SolaceDev/solace-public-workflows/guardian-vulnerability-gate` | `3c1e50a` | Solace |
+| `SolaceDev/solace-public-workflows/prisma-cloud-scan` | `3c1e50a` | Solace |
 
-`141fff9` is a branch commit, not a tag, so there is no release to record beside
-it. The repository itself is Apache-2.0. Re-pinned 2026-12-18 by the Dependabot
-`internal-reusable-workflows` group update (#619); the prior pin was `10dabe7`.
+`3c1e50a` is a branch commit, not a tag, so there is no release to record beside
+it. The repository itself is Apache-2.0. Re-pinned 2026-12-22 by the Dependabot
+`internal-reusable-workflows` group update (#624); the prior pin was `141fff9`.
 
 The 2026-10-23 update (#540) collapsed `update-manifest.yaml` into the shared
 pin, so the separate-pin note that once stood here no longer applies.
