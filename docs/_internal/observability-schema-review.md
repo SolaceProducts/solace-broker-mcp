@@ -945,9 +945,10 @@ otherwise perfectly healthy, and none of them is visible from the scrape itself:
   `trace_based` — attach an exemplar when a sampled span is active, and otherwise not. That
   is the behavior the three points above describe. Setting `always_off` suppresses every
   exemplar even under full sampling, and it is the second thing to check when exemplars are
-  missing. Setting `always_on` is **not recommended**: it attaches an exemplar even when no
-  span was active, carrying an empty `trace_id` that links nowhere, which a Grafana panel
-  renders as a dead link.
+  missing. Setting `always_on` is **not recommended**: it offers every measurement as an
+  exemplar, sampled span or not. With no span active nothing appears in the scrape, because
+  the Prometheus exporter (v0.70.0 and later) does not write empty `trace_id` or `span_id`
+  labels.
 
 Exemplars add no new label keys and no new series.
 
