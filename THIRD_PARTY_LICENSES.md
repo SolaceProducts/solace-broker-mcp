@@ -4,7 +4,7 @@ This file lists the third-party components compiled into the `solace-broker-mcp`
 binary, with their versions and licenses. It is the human-readable OSS compliance
 inventory that accompanies the release.
 
-**Generated** 2026-12-23 with
+**Generated** 2026-12-24 with
 [`go-licenses`](https://github.com/google/go-licenses) against `./cmd/server`:
 
 ```bash
@@ -92,7 +92,7 @@ under MPL-2.0.
 | `go.opentelemetry.io/otel/sdk` | v1.48.0 | Apache-2.0 | [license](https://github.com/open-telemetry/opentelemetry-go/blob/sdk/v1.48.0/LICENSE) |
 | `go.opentelemetry.io/otel/sdk/metric` | v1.48.0 | Apache-2.0 | [license](https://github.com/open-telemetry/opentelemetry-go/blob/sdk/metric/v1.48.0/LICENSE) |
 | `go.opentelemetry.io/otel/trace` | v1.48.0 | Apache-2.0 | [license](https://github.com/open-telemetry/opentelemetry-go/blob/trace/v1.48.0/LICENSE) |
-| `go.opentelemetry.io/proto/otlp` | v1.11.1 | Apache-2.0 | [license](https://github.com/open-telemetry/opentelemetry-proto-go/blob/otlp/v1.11.1/otlp/LICENSE) |
+| `go.opentelemetry.io/proto/otlp` | v1.12.0 | Apache-2.0 | [license](https://github.com/open-telemetry/opentelemetry-proto-go/blob/otlp/v1.12.0/otlp/LICENSE) |
 | `go.yaml.in/yaml/v4` | v4.0.0 | Apache-2.0 | [license](https://github.com/yaml/go-yaml/blob/v4.0.0/LICENSE) |
 | `golang.org/x/net` | v0.65.0 | BSD-3-Clause | [license](https://cs.opensource.google/go/x/net/+/v0.65.0:LICENSE) |
 | `golang.org/x/oauth2` | v0.38.0 | BSD-3-Clause | [license](https://cs.opensource.google/go/x/oauth2/+/v0.38.0:LICENSE) |
@@ -100,8 +100,8 @@ under MPL-2.0.
 | `golang.org/x/sys/cpu` | v0.51.0 | BSD-3-Clause | [license](https://cs.opensource.google/go/x/sys/+/v0.51.0:LICENSE) |
 | `golang.org/x/text` | v0.45.0 | BSD-3-Clause | [license](https://cs.opensource.google/go/x/text/+/v0.45.0:LICENSE) |
 | `golang.org/x/time/rate` | v0.15.0 | BSD-3-Clause | [license](https://cs.opensource.google/go/x/time/+/v0.15.0:LICENSE) |
-| `google.golang.org/genproto/googleapis/api` | 22e8acf14972 | Apache-2.0 | [license](https://github.com/googleapis/go-genproto/blob/22e8acf14972/googleapis/api/LICENSE) |
-| `google.golang.org/genproto/googleapis/rpc` | 22e8acf14972 | Apache-2.0 | [license](https://github.com/googleapis/go-genproto/blob/22e8acf14972/googleapis/rpc/LICENSE) |
+| `google.golang.org/genproto/googleapis/api` | ec42e8b014cb | Apache-2.0 | [license](https://github.com/googleapis/go-genproto/blob/ec42e8b014cb/googleapis/api/LICENSE) |
+| `google.golang.org/genproto/googleapis/rpc` | ec42e8b014cb | Apache-2.0 | [license](https://github.com/googleapis/go-genproto/blob/ec42e8b014cb/googleapis/rpc/LICENSE) |
 | `google.golang.org/grpc` | v1.85.1 | Apache-2.0 | [license](https://github.com/grpc/grpc-go/blob/v1.85.1/LICENSE) |
 | `google.golang.org/protobuf` | v1.36.12 | BSD-3-Clause | [license](https://github.com/protocolbuffers/protobuf-go/blob/v1.36.12/LICENSE) |
 | `gopkg.in/yaml.v3` | v3.0.1 | MIT | [license](https://github.com/go-yaml/yaml/blob/v3.0.1/LICENSE) |
