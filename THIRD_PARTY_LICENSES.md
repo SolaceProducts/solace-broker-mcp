@@ -4,7 +4,7 @@ This file lists the third-party components compiled into the `solace-broker-mcp`
 binary, with their versions and licenses. It is the human-readable OSS compliance
 inventory that accompanies the release.
 
-**Generated** 2026-12-24 with
+**Generated** 2026-12-25 with
 [`go-licenses`](https://github.com/google/go-licenses) against `./cmd/server`:
 
 ```bash
@@ -102,7 +102,7 @@ under MPL-2.0.
 | `golang.org/x/time/rate` | v0.15.0 | BSD-3-Clause | [license](https://cs.opensource.google/go/x/time/+/v0.15.0:LICENSE) |
 | `google.golang.org/genproto/googleapis/api` | ec42e8b014cb | Apache-2.0 | [license](https://github.com/googleapis/go-genproto/blob/ec42e8b014cb/googleapis/api/LICENSE) |
 | `google.golang.org/genproto/googleapis/rpc` | ec42e8b014cb | Apache-2.0 | [license](https://github.com/googleapis/go-genproto/blob/ec42e8b014cb/googleapis/rpc/LICENSE) |
-| `google.golang.org/grpc` | v1.85.1 | Apache-2.0 | [license](https://github.com/grpc/grpc-go/blob/v1.85.1/LICENSE) |
+| `google.golang.org/grpc` | v1.86.0 | Apache-2.0 | [license](https://github.com/grpc/grpc-go/blob/v1.86.0/LICENSE) |
 | `google.golang.org/protobuf` | v1.36.12 | BSD-3-Clause | [license](https://github.com/protocolbuffers/protobuf-go/blob/v1.36.12/LICENSE) |
 | `gopkg.in/yaml.v3` | v3.0.1 | MIT | [license](https://github.com/go-yaml/yaml/blob/v3.0.1/LICENSE) |
 
